@@ -100,6 +100,41 @@ Neo-tree 内部のファイル操作には Neo-tree 自身のデフォルトキ�
 | N    | `<leader>gb` | 現在行の blame を表示                   | Custom |
 | N    | `<leader>gB` | Current line blame の常時表示を切り替え | Custom |
 
+### CodeDiff (変更レビュー)
+
+[codediff.nvim](https://github.com/esmuellert/codediff.nvim) で VSCode 風の side-by-side diff を新しい tab に開きます。
+
+| Mode | Key          | Action                                   | Source |
+| ---- | ------------ | ---------------------------------------- | ------ |
+| N    | `<leader>gv` | 変更ファイル一覧と diff を開く (`:CodeDiff`) | Custom |
+| N    | `<leader>gh` | 現在のファイルの commit 履歴を開く       | Custom |
+| N    | `<leader>gH` | リポジトリの commit 履歴を開く           | Custom |
+
+CodeDiff の tab 内では codediff.nvim のデフォルトキーマップを使います (`g?` で一覧表示)。
+
+| Key                       | Action                                         |
+| ------------------------- | ---------------------------------------------- |
+| `q`                       | CodeDiff の tab を閉じる                       |
+| `<CR>`                    | Explorer で選択したファイルの diff を開く      |
+| `]c` / `[c`               | 次 / 前の変更箇所                              |
+| `]f` / `[f`               | 次 / 前のファイル                              |
+| `-`                       | ファイルを stage / unstage                     |
+| `<leader>hs` / `<leader>hu` | カーソル位置の hunk を stage / unstage       |
+| `<leader>hr`              | カーソル位置の hunk を破棄                     |
+| `S` / `U` / `X`           | Explorer で全 stage / 全 unstage / 変更を破棄  |
+| `t`                       | side-by-side と inline を切り替え              |
+| `gc`                      | 変更のない部分を折りたたむ                     |
+| `<leader>e` / `<leader>b` | Explorer にフォーカス / Explorer の表示切替    |
+| `gf`                      | 現在のファイルを元の tab で開く                |
+
+よく使うコマンド:
+
+- `:CodeDiff main`: `main` と working tree を比較
+- `:CodeDiff main...`: `main` から分岐して以降の変更を表示
+- `:CodeDiff --staged`: stage 済みの変更だけを表示
+- `:CodeDiff pr 123`: PR を checkout せずにレビュー
+- `:CodeDiff file HEAD`: 現在のファイルを `HEAD` と比較
+
 ## LSP
 
 ### Definition / navigation
