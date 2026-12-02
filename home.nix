@@ -56,6 +56,7 @@
         email = "79092292+tunamaguro@users.noreply.github.com";
       };
       init.defaultBranch = "main";
+      push.autoSetupRemote = true;
 
       core = {
         editor = "nvim";
