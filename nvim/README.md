@@ -52,6 +52,7 @@ Neo-tree 内部のファイル操作には Neo-tree 自身のデフォルトキ�
 | N    | `<leader>fr` | 最近開いたファイルを検索       | Custom |
 | N    | `<leader>fs` | 現在の document symbols を検索 | Custom |
 | N    | `<leader>fS` | Workspace symbols を検索       | Custom |
+| N    | `<leader>fd` | Diagnostics を検索             | Custom |
 | N    | `<leader>fq` | Quickfix items を検索          | Custom |
 
 ### Telescope picker 内
@@ -139,18 +140,30 @@ LSP server が formatting をサポートしている場合、保存時にも自
 
 ## Completion / snippets
 
-LSP completion は Neovim 0.12 の native completion を使用します。LSP server の `triggerCharacters` に応じて自動起動し、必要な場合は手動でも起動できます。
+補完には [blink.cmp](https://github.com/Saghen/blink.cmp) を使用します (keymap preset: `super-tab`)。入力に応じて自動で候補を表示し、先頭候補が選択された状態になります。候補を移動しただけではバッファに挿入されず、`<Tab>` で確定します。選択中の候補のドキュメントと、関数引数入力中の signature help は自動で表示されます。
 
-| Mode  | Key         | Action                                            | Source       |
-| ----- | ----------- | ------------------------------------------------- | ------------ |
-| I     | `<C-Space>` | LSP completion を手動起動                         | Custom       |
-| I     | `<C-n>`     | 次の completion candidate                         | Nvim default |
-| I     | `<C-p>`     | 前の completion candidate                         | Nvim default |
-| I     | `<C-y>`     | 選択中の completion candidate を確定              | Nvim default |
-| I / S | `<Tab>`     | Snippet が active の場合、次の placeholder へ移動 | Nvim default |
-| I / S | `<S-Tab>`   | Snippet が active の場合、前の placeholder へ移動 | Nvim default |
+| Mode | Key               | Action                                                       | Source    |
+| ---- | ----------------- | ------------------------------------------------------------ | --------- |
+| I    | `<Tab>`           | 候補を確定。Snippet が active の場合は次の placeholder へ移動 | blink.cmp |
+| I    | `<S-Tab>`         | Snippet の前の placeholder へ移動                            | blink.cmp |
+| I    | `<C-n>` / `<C-p>` | 次 / 前の候補                                                | blink.cmp |
+| I    | `<Down>` / `<Up>` | 次 / 前の候補                                                | blink.cmp |
+| I    | `<C-Space>`       | 補完を手動表示 / ドキュメント表示の切替                      | blink.cmp |
+| I    | `<C-e>`           | 補完を閉じる                                                 | blink.cmp |
+| I    | `<C-b>` / `<C-f>` | ドキュメントを上 / 下にスクロール                            | blink.cmp |
+| I    | `<C-k>`           | Signature help の表示切替                                    | blink.cmp |
 
-Buffer/path completion は使用せず、LSP completion を中心にしています。
+補完ソースは LSP / path / snippets で、LSP と path が候補を返さない場合のみ buffer 内の単語を候補にします。LSP capabilities は blink.cmp が自動で登録します。
+
+## Diagnostics display
+
+- カーソル行以外の diagnostic は行末に virtual text で短く表示
+- カーソル行の diagnostic はメッセージ全文を行の下に virtual lines で展開
+- 該当箇所には undercurl (波線) を表示。tmux 内では `terminal-features` の `usstyle` 設定が必要 (`tmux/tmux.conf` で設定済み)
+
+| Mode | Key          | Action                                        | Source |
+| ---- | ------------ | --------------------------------------------- | ------ |
+| N    | `<leader>fd` | Telescope で開いている buffer の diagnostics を検索 | Custom |
 
 ## Terminal / ToggleTerm
 

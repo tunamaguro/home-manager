@@ -19,6 +19,7 @@ require("plugins.gitsigns")
 require("plugins.toggleterm")
 require("plugins.which-key")
 require("plugins.pairs")
+require("plugins.completion")
 
 require("lsp")
 require("highlight")

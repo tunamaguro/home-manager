@@ -69,6 +69,10 @@ vim.keymap.set("n", "<leader>fS", builtin.lsp_dynamic_workspace_symbols, {
 	desc = "Workspace symbols",
 })
 
+vim.keymap.set("n", "<leader>fd", builtin.diagnostics, {
+	desc = "Find diagnostics",
+})
+
 vim.keymap.set("n", "<leader>fq", builtin.quickfix, {
 	desc = "Find quickfix items",
 })
