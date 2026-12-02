@@ -107,6 +107,9 @@
       # Git signs / hunk navigation
       gitsigns-nvim
 
+      # VSCode-style diff / change review (depends on nui-nvim)
+      codediff-nvim
+
       (nvim-treesitter.withPlugins (p: [
         p.rust
         p.toml
