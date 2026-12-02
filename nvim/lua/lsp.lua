@@ -1,17 +1,21 @@
 vim.diagnostic.config({
 	update_in_insert = false,
-	virtual_text = true,
 	underline = true,
 	signs = true,
 	severity_sort = true,
-	jump = {
-		on_jump = function(_, bufnr)
-			vim.diagnostic.open_float({
-				bufnr = bufnr,
-				scope = "cursor",
-				focus = false,
-			})
-		end,
+	-- カーソル行以外: 行末に短く表示する (current_line = false はカーソル行だけ非表示)
+	virtual_text = {
+		current_line = false,
+		spacing = 2,
+		source = "if_many",
+	},
+	-- カーソル行: メッセージ全文を行の下に展開して表示する
+	-- `wrap = false` で行末の virtual_text が画面外に出る場合でも全文を読める
+	virtual_lines = {
+		current_line = true,
+	},
+	float = {
+		source = true,
 	},
 })
 
@@ -102,11 +106,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		end, "LSP format buffer")
 		map("n", "<leader>lq", vim.diagnostic.setqflist, "LSP diagnostics to quickfix")
 
-		if client:supports_method("textDocument/completion") then
-			-- Use Nvim's native LSP completion. <C-Space> triggers it manually and <C-y> accepts an item.
-			vim.lsp.completion.enable(true, client.id, event.buf, { autotrigger = true })
-			map("i", "<C-Space>", vim.lsp.completion.get, "Trigger LSP completion")
-		end
+		-- Completion is handled by blink.cmp (see plugins/completion.lua).
 
 		if client:supports_method("textDocument/inlayHint") then
 			vim.lsp.inlay_hint.enable(true, { bufnr = event.buf })

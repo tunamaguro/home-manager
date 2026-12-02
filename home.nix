@@ -133,6 +133,9 @@
       # keymap support
       which-key-nvim
 
+      # completion
+      blink-cmp
+
       # pair util
       nvim-autopairs
       nvim-surround

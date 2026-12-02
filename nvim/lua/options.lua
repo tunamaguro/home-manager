@@ -28,12 +28,8 @@ vim.opt.listchars = {
 }
 vim.o.winborder = "rounded"
 
--- 補完
+-- 補完 (insert mode の補完は blink.cmp が担当。plugins/completion.lua を参照)
 vim.o.pumborder = "rounded"
-vim.opt.autocomplete = true
-vim.opt.autocompletedelay = 100
-vim.opt.complete:append("o")
-vim.opt.completeopt = { "menu", "menuone", "noselect", "fuzzy", "popup" }
 
 -- インデント
 vim.opt.autoindent = true
