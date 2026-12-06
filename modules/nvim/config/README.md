@@ -17,7 +17,7 @@
 | Mode | Key         | Action                     | Source |
 | ---- | ----------- | -------------------------- | ------ |
 | I    | `jk`        | Insert mode を終了         | Custom |
-| N    | `<leader>w` | ファイルを保存 (`:update`) | Custom |
+| N    | `<C-s>`     | ファイルを保存 (`:update`) | Custom |
 | N    | `<leader>q` | 現在の window を閉じる     | Custom |
 | N    | `<leader>Q` | Neovim を終了              | Custom |
 
@@ -134,6 +134,37 @@ CodeDiff の tab 内では codediff.nvim のデフォルトキーマップを使
 - `:CodeDiff --staged`: stage 済みの変更だけを表示
 - `:CodeDiff pr 123`: PR を checkout せずにレビュー
 - `:CodeDiff file HEAD`: 現在のファイルを `HEAD` と比較
+
+### Neogit (Git 操作)
+
+[Neogit](https://github.com/NeogitOrg/neogit) で status / stage / commit / push / pull を操作します。外部 diff viewer には CodeDiff、候補選択には Telescope を使用します。
+
+| Mode | Key          | Action                   | Source |
+| ---- | ------------ | ------------------------ | ------ |
+| N    | `<leader>gg` | Git status を開く        | Custom |
+| N    | `<leader>gc` | Commit popup を開く       | Custom |
+| N    | `<leader>gP` | Push popup を開く         | Custom |
+| N    | `<leader>gF` | Pull popup を開く         | Custom |
+
+Neogit の status buffer 内では以下の標準キーマップを使用します。
+
+| Key       | Action                 |
+| --------- | ---------------------- |
+| `s`       | Stage                  |
+| `u`       | Unstage                |
+| `S`       | Unstaged changes を stage |
+| `<C-s>`   | 全ファイルを stage     |
+| `<Tab>`   | Section / diff を展開・折り畳み |
+| `c`       | Commit popup を開く    |
+| `?`       | Help popup を開く      |
+
+Neogit の status buffer では buffer-local な `<C-s>` (全ファイルの stage) が、Normal mode のグローバルな保存キーマップより優先されます。通常の編集 buffer では `<C-s>` で保存します。
+
+Commit の手順:
+
+1. CodeDiff または Neogit で対象の変更を stage
+1. `<leader>gc` で commit popup を開き、`c` で commit message の編集を開始
+1. Message を入力し、`<C-c><C-c>` で commit を確定 (`<C-c><C-k>` で中止)
 
 ## LSP
 

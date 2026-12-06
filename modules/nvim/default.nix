@@ -1,5 +1,9 @@
 { pkgs, pkgsUnstable, ... }:
 {
+  home.packages = [
+    pkgs.vim-startuptime
+  ];
+
   programs.neovim = {
     enable = true;
     defaultEditor = true;
@@ -27,6 +31,9 @@
 
       # VSCode-style diff / change review (depends on nui-nvim)
       codediff-nvim
+
+      # Git status / commit / push / pull
+      neogit
 
       (nvim-treesitter.withPlugins (p: [
         p.rust

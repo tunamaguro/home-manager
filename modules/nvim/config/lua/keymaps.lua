@@ -3,7 +3,7 @@ vim.keymap.set("i", "jk", "<Esc>", {
 	silent = true,
 })
 
-vim.keymap.set({ "n", "i" }, "<C-s>", "<cmd>update<cr>", {
+vim.keymap.set("n", "<C-s>", "<cmd>update<cr>", {
 	desc = "Save file",
 })
 
