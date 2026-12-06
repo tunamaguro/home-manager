@@ -7,13 +7,6 @@ require("neogit").setup({
 		diffview = false,
 	},
 	diff_viewer = "codediff",
-
-	-- Ctrl+s is reserved for saving files.
-	mappings = {
-		status = {
-			["<c-s>"] = false,
-		},
-	},
 })
 
 vim.keymap.set("n", "<leader>gg", "<cmd>Neogit<cr>", {

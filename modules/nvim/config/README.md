@@ -17,7 +17,7 @@
 | Mode | Key         | Action                     | Source |
 | ---- | ----------- | -------------------------- | ------ |
 | I    | `jk`        | Insert mode を終了         | Custom |
-| N    | `<leader>w` | ファイルを保存 (`:update`) | Custom |
+| N    | `<C-s>`     | ファイルを保存 (`:update`) | Custom |
 | N    | `<leader>q` | 現在の window を閉じる     | Custom |
 | N    | `<leader>Q` | Neovim を終了              | Custom |
 
@@ -153,11 +153,12 @@ Neogit の status buffer 内では以下の標準キーマップを使用しま�
 | `s`       | Stage                  |
 | `u`       | Unstage                |
 | `S`       | Unstaged changes を stage |
+| `<C-s>`   | 全ファイルを stage     |
 | `<Tab>`   | Section / diff を展開・折り畳み |
 | `c`       | Commit popup を開く    |
 | `?`       | Help popup を開く      |
 
-`<C-s>` による全ファイルの stage は、保存用のキーマップとの競合を避けるため無効にしています。
+Neogit の status buffer では buffer-local な `<C-s>` (全ファイルの stage) が、Normal mode のグローバルな保存キーマップより優先されます。通常の編集 buffer では `<C-s>` で保存します。
 
 Commit の手順:
 
