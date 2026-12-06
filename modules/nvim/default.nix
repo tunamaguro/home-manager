@@ -1,5 +1,9 @@
 { pkgs, pkgsUnstable, ... }:
 {
+  home.packages = [
+    pkgs.vim-startuptime
+  ];
+
   programs.neovim = {
     enable = true;
     defaultEditor = true;
