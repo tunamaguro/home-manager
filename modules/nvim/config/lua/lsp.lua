@@ -22,13 +22,7 @@ vim.diagnostic.config({
 vim.lsp.config("lua_ls", {
 	on_init = function(client)
 		local root = client.workspace_folders and client.workspace_folders[1] and client.workspace_folders[1].name
-		if root == nil then
-			return
-		end
-
-		local name = vim.fs.basename(root)
-		local parent = vim.fs.basename(vim.fs.dirname(root))
-		if parent ~= "home-manager" or (name ~= "nvim" and name ~= "neovim") then
+		if root == nil or not vim.fs.normalize(root):match("/home%-manager/modules/nvim/config$") then
 			return
 		end
 
