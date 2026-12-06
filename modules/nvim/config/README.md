@@ -194,7 +194,7 @@ LSP server が formatting をサポートしている場合、保存時にも自
 
 - カーソル行以外の diagnostic は行末に virtual text で短く表示
 - カーソル行の diagnostic はメッセージ全文を行の下に virtual lines で展開
-- 該当箇所には undercurl (波線) を表示。tmux 内では `terminal-features` の `usstyle` 設定が必要 (`tmux/tmux.conf` で設定済み)
+- 該当箇所には undercurl (波線) を表示。tmux 内では `terminal-features` の `usstyle` 設定が必要 ([`modules/tmux/tmux.conf`](../../tmux/tmux.conf) で設定済み)
 
 | Mode | Key          | Action                                        | Source |
 | ---- | ------------ | --------------------------------------------- | ------ |

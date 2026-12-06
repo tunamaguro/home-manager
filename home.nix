@@ -6,9 +6,10 @@
 }:
 {
   imports = [
-    ./modules/dsh/module.nix
     ./modules/opencode.nix
     ./modules/claude.nix
+    ./modules/nvim
+    ./modules/tmux
   ];
 
   # Home Manager needs a bit of information about you and the paths it should
@@ -72,83 +73,6 @@
 
     gitCredentialHelper.enable = true;
   };
-
-  programs.tmux = {
-    enable = true;
-
-    extraConfig = ''
-      set -g default-shell ${pkgs.zsh}/bin/zsh
-      source-file ${./tmux/tmux.conf}
-    '';
-  };
-
-  programs.neovim = {
-    enable = true;
-    defaultEditor = true;
-    viAlias = true;
-    vimAlias = true;
-
-    package = pkgsUnstable.neovim-unwrapped;
-
-    extraPackages = with pkgs; [
-      lua-language-server
-      nixd
-    ];
-
-    plugins = with pkgsUnstable.vimPlugins; [
-      # LSP server configs
-      nvim-lspconfig
-
-      # fuzzy finder
-      telescope-nvim
-      plenary-nvim
-      telescope-fzf-native-nvim
-
-      # Git signs / hunk navigation
-      gitsigns-nvim
-
-      # VSCode-style diff / change review (depends on nui-nvim)
-      codediff-nvim
-
-      (nvim-treesitter.withPlugins (p: [
-        p.rust
-        p.toml
-        p.nix
-        p.lua
-        p.vim
-        p.vimdoc
-      ]))
-
-      # File explorer
-      neo-tree-nvim
-      nui-nvim
-      nvim-web-devicons
-
-      # buffer/tab
-      bufferline-nvim
-      mini-bufremove
-
-      # statusline
-      lualine-nvim
-
-      # terminal
-      toggleterm-nvim
-
-      # keymap support
-      which-key-nvim
-
-      # completion
-      blink-cmp
-
-      # pair util
-      nvim-autopairs
-      nvim-surround
-
-      # color schema
-      nightfox-nvim
-    ];
-  };
-  xdg.configFile."nvim".source = ./nvim;
 
   programs.zsh = {
     enable = true;
