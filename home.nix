@@ -6,7 +6,6 @@
 }:
 {
   imports = [
-    ./modules/opencode.nix
     ./modules/claude.nix
     ./modules/nvim
     ./modules/tmux

@@ -104,28 +104,28 @@ Neo-tree 内部のファイル操作には Neo-tree 自身のデフォルトキ�
 
 [codediff.nvim](https://github.com/esmuellert/codediff.nvim) で VSCode 風の side-by-side diff を新しい tab に開きます。
 
-| Mode | Key          | Action                                   | Source |
-| ---- | ------------ | ---------------------------------------- | ------ |
+| Mode | Key          | Action                                       | Source |
+| ---- | ------------ | -------------------------------------------- | ------ |
 | N    | `<leader>gv` | 変更ファイル一覧と diff を開く (`:CodeDiff`) | Custom |
-| N    | `<leader>gh` | 現在のファイルの commit 履歴を開く       | Custom |
-| N    | `<leader>gH` | リポジトリの commit 履歴を開く           | Custom |
+| N    | `<leader>gh` | 現在のファイルの commit 履歴を開く           | Custom |
+| N    | `<leader>gH` | リポジトリの commit 履歴を開く               | Custom |
 
 CodeDiff の tab 内では codediff.nvim のデフォルトキーマップを使います (`g?` で一覧表示)。
 
-| Key                       | Action                                         |
-| ------------------------- | ---------------------------------------------- |
-| `q`                       | CodeDiff の tab を閉じる                       |
-| `<CR>`                    | Explorer で選択したファイルの diff を開く      |
-| `]c` / `[c`               | 次 / 前の変更箇所                              |
-| `]f` / `[f`               | 次 / 前のファイル                              |
-| `-`                       | ファイルを stage / unstage                     |
-| `<leader>hs` / `<leader>hu` | カーソル位置の hunk を stage / unstage       |
-| `<leader>hr`              | カーソル位置の hunk を破棄                     |
-| `S` / `U` / `X`           | Explorer で全 stage / 全 unstage / 変更を破棄  |
-| `t`                       | side-by-side と inline を切り替え              |
-| `gc`                      | 変更のない部分を折りたたむ                     |
-| `<leader>e` / `<leader>b` | Explorer にフォーカス / Explorer の表示切替    |
-| `gf`                      | 現在のファイルを元の tab で開く                |
+| Key                         | Action                                        |
+| --------------------------- | --------------------------------------------- |
+| `q`                         | CodeDiff の tab を閉じる                      |
+| `<CR>`                      | Explorer で選択したファイルの diff を開く     |
+| `]c` / `[c`                 | 次 / 前の変更箇所                             |
+| `]f` / `[f`                 | 次 / 前のファイル                             |
+| `-`                         | ファイルを stage / unstage                    |
+| `<leader>hs` / `<leader>hu` | カーソル位置の hunk を stage / unstage        |
+| `<leader>hr`                | カーソル位置の hunk を破棄                    |
+| `S` / `U` / `X`             | Explorer で全 stage / 全 unstage / 変更を破棄 |
+| `t`                         | side-by-side と inline を切り替え             |
+| `gc`                        | 変更のない部分を折りたたむ                    |
+| `<leader>e` / `<leader>b`   | Explorer にフォーカス / Explorer の表示切替   |
+| `gf`                        | 現在のファイルを元の tab で開く               |
 
 よく使うコマンド:
 
@@ -177,16 +177,16 @@ LSP server が formatting をサポートしている場合、保存時にも自
 
 補完には [blink.cmp](https://github.com/Saghen/blink.cmp) を使用します (keymap preset: `super-tab`)。入力に応じて自動で候補を表示し、先頭候補が選択された状態になります。候補を移動しただけではバッファに挿入されず、`<Tab>` で確定します。選択中の候補のドキュメントと、関数引数入力中の signature help は自動で表示されます。
 
-| Mode | Key               | Action                                                       | Source    |
-| ---- | ----------------- | ------------------------------------------------------------ | --------- |
+| Mode | Key               | Action                                                        | Source    |
+| ---- | ----------------- | ------------------------------------------------------------- | --------- |
 | I    | `<Tab>`           | 候補を確定。Snippet が active の場合は次の placeholder へ移動 | blink.cmp |
-| I    | `<S-Tab>`         | Snippet の前の placeholder へ移動                            | blink.cmp |
-| I    | `<C-n>` / `<C-p>` | 次 / 前の候補                                                | blink.cmp |
-| I    | `<Down>` / `<Up>` | 次 / 前の候補                                                | blink.cmp |
-| I    | `<C-Space>`       | 補完を手動表示 / ドキュメント表示の切替                      | blink.cmp |
-| I    | `<C-e>`           | 補完を閉じる                                                 | blink.cmp |
-| I    | `<C-b>` / `<C-f>` | ドキュメントを上 / 下にスクロール                            | blink.cmp |
-| I    | `<C-k>`           | Signature help の表示切替                                    | blink.cmp |
+| I    | `<S-Tab>`         | Snippet の前の placeholder へ移動                             | blink.cmp |
+| I    | `<C-n>` / `<C-p>` | 次 / 前の候補                                                 | blink.cmp |
+| I    | `<Down>` / `<Up>` | 次 / 前の候補                                                 | blink.cmp |
+| I    | `<C-Space>`       | 補完を手動表示 / ドキュメント表示の切替                       | blink.cmp |
+| I    | `<C-e>`           | 補完を閉じる                                                  | blink.cmp |
+| I    | `<C-b>` / `<C-f>` | ドキュメントを上 / 下にスクロール                             | blink.cmp |
+| I    | `<C-k>`           | Signature help の表示切替                                     | blink.cmp |
 
 補完ソースは LSP / path / snippets で、LSP と path が候補を返さない場合のみ buffer 内の単語を候補にします。LSP capabilities は blink.cmp が自動で登録します。
 
@@ -194,10 +194,9 @@ LSP server が formatting をサポートしている場合、保存時にも自
 
 - カーソル行以外の diagnostic は行末に virtual text で短く表示
 - カーソル行の diagnostic はメッセージ全文を行の下に virtual lines で展開
-- 該当箇所には undercurl (波線) を表示。tmux 内では `terminal-features` の `usstyle` 設定が必要 ([`modules/tmux/tmux.conf`](../../tmux/tmux.conf) で設定済み)
 
-| Mode | Key          | Action                                        | Source |
-| ---- | ------------ | --------------------------------------------- | ------ |
+| Mode | Key          | Action                                              | Source |
+| ---- | ------------ | --------------------------------------------------- | ------ |
 | N    | `<leader>fd` | Telescope で開いている buffer の diagnostics を検索 | Custom |
 
 ## Terminal / ToggleTerm

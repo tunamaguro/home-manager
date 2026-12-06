@@ -26,13 +26,8 @@ require("neo-tree").setup({
 	},
 })
 
-vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle filesystem left<CR>", {
+vim.keymap.set("n", "<C-b>", "<cmd>Neotree toggle filesystem left<CR>", {
 	desc = "Toggle file explorer",
-	silent = true,
-})
-
-vim.keymap.set("n", "<leader>E", "<cmd>Neotree reveal filesystem left<CR>", {
-	desc = "Reveal current file in explorer",
 	silent = true,
 })
 
